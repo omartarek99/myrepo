@@ -1,10 +1,11 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مراجعة الرياضيات – الصف الخامس</title>
 <meta name="description" content="جلسة المراجعة الشاملة لمنتصف الفصل الدراسي الأول في مادة الرياضيات للصف الخامس – مدرسة معاذ بن جبل">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#8A1538">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_QA">
@@ -15,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<noscript><style>.countdown-card, .warmup { display: none; }</style></noscript>
 <style>
   :root {
     --maroon: #8A1538;
@@ -160,6 +162,35 @@
     50%      { box-shadow: 0 0 0 14px rgba(255, 255, 255, 0.06), 0 20px 40px -12px rgba(0, 0, 0, 0.45); }
   }
   .join-note { display: block; margin-top: 14px; font-size: 0.9rem; opacity: 0.85; }
+  .cal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .cal-btn:hover { background: rgba(255, 255, 255, 0.18); }
+  .cal-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .cal-btn[hidden] { display: none; }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
   /* ===== Countdown ===== */
   .countdown-card {
@@ -267,10 +298,12 @@
 
   /* Checklist */
   .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .checklist li {
+  .checklist li { position: relative; }
+  .checklist label {
     display: flex;
     gap: 14px;
     align-items: flex-start;
+    height: 100%;
     background: var(--white);
     border-radius: 18px;
     padding: 18px;
@@ -280,7 +313,8 @@
     transition: background 0.2s;
     border: 2px solid transparent;
   }
-  .checklist li:hover { border-color: var(--maroon-soft); }
+  .checklist label:hover { border-color: var(--maroon-soft); }
+  .checklist input { position: absolute; width: 1px; height: 1px; opacity: 0; }
   .checklist .box {
     flex: none;
     width: 30px;
@@ -293,9 +327,11 @@
     font-weight: 900;
     transition: background 0.2s;
   }
-  .checklist li.done { background: var(--gold-soft); }
-  .checklist li.done .box { background: var(--maroon); }
-  .checklist li.done .box::after { content: "✓"; }
+  .checklist input:checked + .box { background: var(--maroon); }
+  .checklist input:checked + .box::after { content: "✓"; }
+  .checklist input:focus-visible + .box { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .checklist li.done label { background: var(--gold-soft); }
+  .checklist label:has(input:checked) { background: var(--gold-soft); }
   .checklist strong { display: block; color: var(--maroon-deep); }
   .checklist span.desc { color: var(--muted); font-size: 0.95rem; }
   .ready-msg { margin: 16px 0 0; text-align: center; font-weight: 700; color: var(--maroon); min-height: 1.8em; }
@@ -411,7 +447,7 @@
   /* Printing the page for parents: keep the details, notes and letter */
   @media print {
     body { background: #fff; }
-    .floating, .countdown-card, .prep, .warmup, .confetti, .join svg { display: none !important; }
+    .floating, .countdown-card, .prep, .warmup, .confetti, .join svg, .cal-btn { display: none !important; }
     .hero { background: none; color: var(--ink); padding: 0 0 8px; }
     .hero::after, footer::before { display: none; }
     .hero h1 .accent { color: var(--maroon); }
@@ -447,8 +483,10 @@
         <path d="M9 19h10v3h-3.5v10h-3V22H9z" fill="#fff"/>
       </svg>
       انضم إلى الجلسة عبر Teams
+      <span class="sr-only">(يفتح في نافذة جديدة)</span>
     </a>
     <span class="join-note">رياضيات-خامس | Meeting-Join | Microsoft Teams</span>
+    <a class="cal-btn" id="cal-btn" href="#" download="math-review.ics" hidden><span aria-hidden="true">📅</span> أضف الموعد إلى التقويم</a>
   </div>
 </header>
 
@@ -515,10 +553,10 @@
   <section class="prep">
     <h2 class="section-title"><span class="sym" aria-hidden="true">✓</span> هل أنت مستعد؟ جهّز نفسك!</h2>
     <ul class="checklist" id="checklist">
-      <li><span class="box"></span><div><strong>أحضر أدواتك المدرسية</strong><span class="desc">دفتر، قلم رصاص، ممحاة، ومسطرة.</span></div></li>
-      <li><span class="box"></span><div><strong>ادخل في الموعد</strong><span class="desc">افتح الرابط قبل الساعة ٤:٠٠ بدقائق قليلة.</span></div></li>
-      <li><span class="box"></span><div><strong>اختر مكاناً هادئاً</strong><span class="desc">بعيداً عن المشتتات لتركيز أعلى.</span></div></li>
-      <li><span class="box"></span><div><strong>شارك بفاعلية</strong><span class="desc">اسأل، أجب، ولا تتردد — كل سؤال يقرّبك من الفهم.</span></div></li>
+      <li><label><input type="checkbox"><span class="box" aria-hidden="true"></span><span><strong>أحضر أدواتك المدرسية</strong><span class="desc">دفتر، قلم رصاص، ممحاة، ومسطرة.</span></span></label></li>
+      <li><label><input type="checkbox"><span class="box" aria-hidden="true"></span><span><strong>ادخل في الموعد</strong><span class="desc">افتح الرابط قبل الساعة ٤:٠٠ بدقائق قليلة.</span></span></label></li>
+      <li><label><input type="checkbox"><span class="box" aria-hidden="true"></span><span><strong>اختر مكاناً هادئاً</strong><span class="desc">بعيداً عن المشتتات لتركيز أعلى.</span></span></label></li>
+      <li><label><input type="checkbox"><span class="box" aria-hidden="true"></span><span><strong>شارك بفاعلية</strong><span class="desc">اسأل، أجب، ولا تتردد — كل سؤال يقرّبك من الفهم.</span></span></label></li>
     </ul>
     <p class="ready-msg" id="ready-msg" aria-live="polite"></p>
   </section>
@@ -585,8 +623,43 @@
     const card = document.getElementById("countdown-card");
     const el = {};
     ["d", "h", "m", "s"].forEach((k) => (el[k] = document.getElementById(k)));
+
+    /* Add-to-calendar (.ics) file with a 15-minute reminder, offered until the session ends */
+    const calBtn = document.getElementById("cal-btn");
+    const joinUrl = document.querySelector("a.join").href;
+    const icsDate = (t) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const icsText = (s) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    // iCalendar lines may be at most 75 bytes; Arabic letters take 2 bytes each, so long lines are folded
+    const utf8 = new TextEncoder();
+    function fold(line) {
+      let out = "", size = 0;
+      for (const ch of line) {
+        const n = utf8.encode(ch).length;
+        if (size + n > 74) { out += "\r\n "; size = 1; }
+        out += ch;
+        size += n;
+      }
+      return out;
+    }
+    const ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Muadh bin Jabal School//Math Review//AR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+      "BEGIN:VEVENT",
+      "UID:math-review-grade" + document.body.dataset.grade + "-" + icsDate(start) + "@muadh-bin-jabal-math",
+      "DTSTAMP:" + icsDate(Date.now()),
+      "DTSTART:" + icsDate(start),
+      "DTEND:" + icsDate(end),
+      "SUMMARY:" + icsText(document.querySelector('meta[property="og:title"]').content),
+      "DESCRIPTION:" + icsText("رابط الحضور عبر Microsoft Teams:\n" + joinUrl),
+      "LOCATION:Microsoft Teams",
+      "URL:" + joinUrl,
+      "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:-PT15M", "DESCRIPTION:" + icsText("تبدأ جلسة المراجعة بعد ١٥ دقيقة"), "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR",
+    ].map(fold).join("\r\n") + "\r\n";
+    calBtn.href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+
     function tick() {
       const now = Date.now();
+      calBtn.hidden = now >= end;
       if (now >= end) {
         card.innerHTML = '<p class="live-msg">انتهت الجلسة — شكراً لمشاركتكم، وبالتوفيق في الاختبار! 🎓</p>';
         document.body.classList.add("ended");
@@ -604,6 +677,7 @@
       const mins = Math.floor(diff / 60);
       const secs = diff % 60;
       el.d.textContent = days;
+      el.d.parentElement.hidden = days === 0;
       el.h.textContent = hours;
       el.m.textContent = mins;
       el.s.textContent = secs;
@@ -630,31 +704,22 @@
     }
 
     /* Checklist */
-    const items = document.querySelectorAll("#checklist li");
+    const boxes = document.querySelectorAll("#checklist input");
     const readyMsg = document.getElementById("ready-msg");
-    items.forEach((li) => {
-      li.setAttribute("role", "checkbox");
-      li.setAttribute("aria-checked", "false");
-      li.tabIndex = 0;
-      const toggle = () => {
-        li.classList.toggle("done");
-        li.setAttribute("aria-checked", li.classList.contains("done"));
-        const done = document.querySelectorAll("#checklist li.done").length;
-        if (done === items.length) {
-          readyMsg.textContent = "رائع! أنت جاهز تماماً للجلسة 🏆";
-          celebrate(40);
-        } else {
-          readyMsg.textContent = done ? "أحسنت! " + toAr(done) + " من " + toAr(items.length) + " — استمر!" : "";
-        }
-      };
-      li.addEventListener("click", toggle);
-      li.addEventListener("keydown", (e) => {
-        if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
-      });
-    });
+    boxes.forEach((box) => box.addEventListener("change", () => {
+      box.closest("li").classList.toggle("done", box.checked);
+      const done = document.querySelectorAll("#checklist input:checked").length;
+      if (done === boxes.length) {
+        readyMsg.textContent = "رائع! أنت جاهز تماماً للجلسة 🏆";
+        celebrate(40);
+      } else {
+        readyMsg.textContent = done ? "أحسنت! " + toAr(done) + " من " + toAr(boxes.length) + " — استمر!" : "";
+      }
+    }));
 
     /* Warm-up challenge, pitched at the grade set on <body data-grade> */
     const grade = Number(document.body.dataset.grade) || 5;
+    const form = document.getElementById("game-form");
     const qEl = document.getElementById("question");
     const ans = document.getElementById("answer");
     const fb = document.getElementById("feedback");
@@ -662,7 +727,7 @@
     const scoreEl = document.getElementById("score");
     const praise = ["ممتاز! 🌟", "أحسنت يا بطل! 💪", "عبقري رياضيات! 🧠", "رائع جداً! 🎉", "إجابة صحيحة! 👏"];
     const retry = ["قريب جداً! حاول مرة أخرى 💡", "لا بأس، فكّر بهدوء وحاول ثانية 🙂", "المحاولة طريق النجاح، جرّب مجدداً!"];
-    let current = 0, score = 0, answered = false, nextTimer = 0;
+    let current = 0, score = 0, answered = false, nextTimer = 0, wrongTries = 0;
     const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
     function grade5Question() {
@@ -691,15 +756,18 @@
       const [text, value] = grade >= 6 ? grade6Question() : grade5Question();
       current = value;
       answered = false;
+      wrongTries = 0;
       qEl.textContent = text + " = ?";
       ans.value = "";
       fb.textContent = "";
+      // Keep the student typing: return to the answer box if they were using the game
+      if (form.contains(document.activeElement)) ans.focus();
     }
 
     // Accept answers typed with Arabic-Indic (٠-٩) or Persian (۰-۹) digits as well as 0-9
     const toWestern = (str) => str.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x0660).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x06F0);
 
-    document.getElementById("game-form").addEventListener("submit", (e) => {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (answered) return;
       const typed = toWestern(ans.value).replace(/\s+/g, "");
@@ -717,6 +785,11 @@
         fb.textContent = praise[Math.floor(Math.random() * praise.length)];
         celebrate(score % 5 === 0 ? 40 : 14);
         nextTimer = setTimeout(newQuestion, 1100);
+      } else if (++wrongTries >= 3) {
+        // After three tries, show the answer so the student learns it, then move on
+        answered = true;
+        fb.textContent = "الإجابة الصحيحة هي " + current + " — لا بأس، لنجرّب مسألة أخرى 💪";
+        nextTimer = setTimeout(newQuestion, 2600);
       } else {
         fb.textContent = retry[Math.floor(Math.random() * retry.length)];
         ans.select();
